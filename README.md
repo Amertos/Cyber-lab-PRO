@@ -42,7 +42,7 @@ All tools are now organized in a flat structure for maximum performance and port
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/yourusername/mini-cybersec-lab.git
+   git clone https://github.com/amertos/mini-cybersec-lab.git
    cd mini-cybersec-lab
    ```
 
