@@ -1,66 +1,210 @@
-<div align="center">
+<p align="center">
+  <img src="cybersec_lab_banner.png" alt="Cyber Lab PRO Banner" width="100%">
+</p>
 
-# 🛡️ MINI CYBERSEC LAB PRO
-### *Advanced Security Toolkit & Educational Dashboard*
+<h1 align="center">🛡️ Cyber Lab PRO</h1>
+<p align="center">
+  <strong><em>Advanced Cybersecurity Toolkit & Educational Dashboard</em></strong>
+</p>
 
-![Cyber Lab Banner](cybersec_lab_banner.png)
+<p align="center">
+  <a href="https://www.python.org/">
+    <img src="https://img.shields.io/badge/python-3.8+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python Version">
+  </a>
+  <a href="#">
+    <img src="https://img.shields.io/badge/version-2.0.0-00b894?style=for-the-badge" alt="Version">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License">
+  </a>
+  <a href="#">
+    <img src="https://img.shields.io/badge/build-passing-brightgreen?style=for-the-badge" alt="Build Status">
+  </a>
+  <a href="https://github.com/Amertos/Cyber-lab-PRO/stargazers">
+    <img src="https://img.shields.io/github/stars/Amertos/Cyber-lab-PRO?style=for-the-badge&color=gold" alt="Stars">
+  </a>
+</p>
 
-[![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/Status-Pro_Version-green.svg?style=for-the-badge)](https://github.com/)
-[![Aesthetic](https://img.shields.io/badge/Design-Cyber_Dark-00FF00.svg?style=for-the-badge)](https://github.com/)
+<p align="center">
+  <i>"Understanding the attack is the first step to building the defense."</i>
+</p>
 
-**"Understanding the attack is the first step to building the defense."**
+<hr>
 
----
-</div>
+## 📋 Table of Contents
+
+- [Overview](#-overview)
+- [Features](#-features)
+- [Modules](#-modules)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Screenshots](#-screenshots)
+- [Project Structure](#-project-structure)
+- [Technologies Used](#-technologies-used)
+- [Roadmap](#-roadmap)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Disclaimer](#-disclaimer)
+- [Contact](#-contact)
+
+<hr>
 
 ## 🌟 Overview
-**Mini Cybersec Lab PRO** is a comprehensive, all-in-one security station built with Python and CustomTkinter. Designed for developers, students, and security enthusiasts, it provides 14 integrated modules to demonstrate real-world vulnerabilities and defense mechanisms in a stunning, high-performance GUI.
 
-## 🛠️ Integrated Modules (14)
-All tools are now organized in a flat structure for maximum performance and portability.
+**Cyber Lab PRO** is a comprehensive, all-in-one cybersecurity education platform built with **Python** and **CustomTkinter**. It features 14 integrated security modules that demonstrate real-world vulnerabilities, attack vectors, and defense mechanisms — all accessible through a stunning, high-performance graphical interface.
 
-| Category | Tools |
-| :--- | :--- |
-| **🔑 Cryptography** | Strength Checker, Hash Generator, MD5 Cracker, B64/HEX Encoding |
-| **🌐 Network** | Port Scanner, DNS Recon, IP Intelligence, Web Header Scan |
-| **🕵️ Data Security** | LSB Steganography, Metadata (EXIF) Extractor |
-| **🔨 Simulations** | Customizable Brute Force, Phishing Detector, Malware Key-Sandbox |
-| **🗑️ System** | Secure File Shredder (Multi-pass) |
+Designed for **developers**, **students**, and **security enthusiasts**, this toolkit bridges the gap between theoretical cybersecurity concepts and hands-on practical experience.
 
-## 🚀 Key Features
-- **Modern UI/UX**: Sleek dark-mode interface with a scrollable navigation sidebar.
-- **Customizable Brute Force**: Real-time speed control (slider) and custom wordlist support.
-- **Geographic Intel**: Track IP locations and ISP data instantly.
-- **Steganography Zone**: Hide secret messages inside pixels of normal images.
-- **Privacy Armor**: Remove hidden GPS/Device data from your photos before sharing.
+<hr>
+
+## ✨ Features
+
+| Feature | Description |
+| :------ | :---------- |
+| 🎨 **Modern UI/UX** | Sleek dark-mode interface with a scrollable navigation sidebar and responsive layout |
+| ⚡ **Real-time Control** | Customizable brute-force simulator with adjustable speed slider and custom wordlist support |
+| 🌍 **Geographic Intelligence** | Track IP locations and ISP data instantly with interactive results |
+| 🖼️ **Steganography Engine** | Hide and extract secret messages inside image pixels with LSB encoding |
+| 🔒 **Privacy Protection** | Remove hidden GPS/device metadata from photos before sharing |
+| 🧩 **Modular Architecture** | Each tool is independently developed and easily extensible |
+| 📊 **Real-time Logging** | Live output console with color-coded results for all operations |
+
+<hr>
+
+## 🧩 Modules
+
+All 14 modules are organized into logical categories for easy navigation and learning.
+
+### 🔐 Cryptography
+| Module | File | Description |
+| :----- | :--- | :---------- |
+| Password Strength Checker | `strength_checker.py` | Analyzes password strength with real-time entropy calculation and crack-time estimation |
+| Hash Generator | `hash_generator.py` | Generate MD5, SHA-1, SHA-256, SHA-512, and bcrypt hashes from text input |
+| MD5 Hash Cracker | `hash_cracker.py` | Dictionary-based MD5 hash cracking with rainbow table visualization |
+| Base64/HEX Encoder | `encoder.py` | Encode and decode text between Base64 and Hexadecimal formats |
+
+### 🌐 Network Security
+| Module | File | Description |
+| :----- | :--- | :---------- |
+| Port Scanner | `port_scanner.py` | Multi-threaded TCP port scanner with service detection (SYN & Connect scans) |
+| DNS Reconnaissance | `dns_recon.py` | DNS record enumeration including A, AAAA, MX, NS, TXT, and CNAME lookups |
+| IP Intelligence | `ip_info.py` | Geolocation lookup with ISP detection, coordinates, and ASN mapping |
+| HTTP Header Scan | `header_scan.py` | Analyze web server security headers for OWASP compliance |
+
+### 🕵️ Data Security
+| Module | File | Description |
+| :----- | :--- | :---------- |
+| LSB Steganography | `stego.py` | Hide and extract secret messages inside PNG/BMP images using LSB encoding |
+| EXIF Metadata Extractor | `exif_tool.py` | Extract and remove EXIF metadata (GPS, device info) from image files |
+
+### 🔨 Attack Simulations
+| Module | File | Description |
+| :----- | :--- | :---------- |
+| Brute Force Simulator | `brute_demo.py` | Customizable brute-force attack with real-time speed control and wordlist support |
+| Phishing Detector | `phishing_check.py` | Analyze URLs and emails for phishing indicators and risk scoring |
+| Malware Keylogger Sandbox | `key_sandbox.py` | Simulated keylogger behavior analysis in a controlled sandbox environment |
+
+### 🗑️ System Tools
+| Module | File | Description |
+| :----- | :--- | :---------- |
+| Secure File Shredder | `shredder.py` | Multi-pass secure file deletion with DoD 5220.22-M compliant wiping |
+
+<hr>
+
+## 🚀 Installation
+
+### Prerequisites
+- **Python 3.8+** installed on your system
+- **pip** package manager
+- **Git** (for cloning)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Amertos/Cyber-lab-PRO.git
+cd Cyber-lab-PRO
+```
+
+### Step 2: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+> **Requirements:** `customtkinter`, `pillow`, `bcrypt`, `requests`
+
+### Step 3: Launch the Application
+
+```bash
+python app.py
+```
+
+> On Windows, you can also use `py app.py`
+
+<hr>
+
+## 🎮 Usage
+
+1. **Launch** the application using the command above.
+2. **Navigate** through the sidebar to explore available tools.
+3. **Select** a module to open its interface in the main panel.
+4. **Follow** the on-screen instructions for each tool.
+5. **Monitor** results in the real-time output console.
+
+> 💡 **Pro Tip:** Start with the **Password Strength Checker** and **Hash Generator** to familiarize yourself with the interface before exploring advanced modules.
+
+<hr>
 
 ## 📸 Screenshots
-*(Run the application to experience the high-performance UI locally)*
 
-## 🛠️ Installation
+> *Launch the application to experience the full Cyber Dark-themed interface locally.*
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/amertos/mini-cybersec-lab.git
-   cd mini-cybersec-lab
-   ```
+| Dashboard | Network Tools | Cryptography |
+| :-------: | :-----------: | :----------: |
+| _(Coming soon)_ | _(Coming soon)_ | _(Coming soon)_ |
 
-2. **Install dependencies**:
-   ```bash
-   pip install customtkinter pillow requests bcrypt
-   ```
+<hr>
 
-3. **Run the Lab**:
-   ```bash
-   py app.py
-   ```
+## 📁 Project Structure
 
-## ⚠️ Disclaimer
-**EDUCATIONAL USE ONLY.** This software is provided for educational and ethical testing purposes. Use only on systems you own or have explicit permission to test. The developer, **Amer Biberovic**, is not responsible for any misuse.
+```
+Cyber-lab-PRO/
+├── app.py                     # Main application entry point
+├── brute_demo.py              # Brute force simulator
+├── dns_recon.py               # DNS reconnaissance tool
+├── encoder.py                 # Base64/HEX encoder/decoder
+├── exif_tool.py               # EXIF metadata extractor
+├── hash_cracker.py            # MD5 hash cracker
+├── hash_generator.py          # Hash generator
+├── header_scan.py             # HTTP header security scanner
+├── ip_info.py                 # IP intelligence & geolocation
+├── key_sandbox.py             # Keylogger sandbox simulation
+├── phishing_check.py          # Phishing URL/email detector
+├── port_scanner.py            # TCP port scanner
+├── shredder.py                # Secure file shredder
+├── stego.py                   # LSB steganography tool
+├── strength_checker.py        # Password strength analyzer
+├── cybersec_lab_banner.png    # Application banner image
+├── attacks.md                 # Documentation of attack vectors
+├── requirements.txt           # Python dependencies
+├── LICENSE                    # MIT License
+└── README.md                  # Project documentation
+```
 
----
-<div align="center">
-Developed with ❤️ by <b>Amer Biberovic</b><br>
-<i>Stay Secure. Stay Informed.</i>
-</div>
+<hr>
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+| :--------- | :------ |
+| [Python 3](https://www.python.org/) | Core programming language |
+| [CustomTkinter](https://customtkinter.tomschimansky.com/) | Modern UI framework for desktop applications |
+| [Pillow (PIL)](https://python-pillow.org/) | Image processing for steganography and EXIF handling |
+| [bcrypt](https://pypi.org/project/bcrypt/) | Secure password hashing and verification |
+| [Requests](https://requests.readthedocs.io/) | HTTP client for IP intelligence and header scanning |
+
+<hr>
+
+## 🗺️ Roadmap
+
+- [x] Core application framework
