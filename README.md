@@ -1,210 +1,354 @@
 <p align="center">
-  <img src="cybersec_lab_banner.png" alt="Cyber Lab PRO Banner" width="100%">
+  <img src="cybersec_lab_banner.png" alt="Cyber Lab PRO banner" width="100%">
 </p>
 
 <h1 align="center">🛡️ Cyber Lab PRO</h1>
+
 <p align="center">
-  <strong><em>Advanced Cybersecurity Toolkit & Educational Dashboard</em></strong>
+  <strong>27 security tools. One desktop lab. Zero telemetry. Real progress.</strong><br>
+  <em>Learn how attacks work by running them safely. Learn how defences work by watching them stop the attack.</em>
 </p>
 
 <p align="center">
   <a href="https://www.python.org/">
-    <img src="https://img.shields.io/badge/python-3.8+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python Version">
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/version-2.0.0-00b894?style=for-the-badge" alt="Version">
+    <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License">
+    <img src="https://img.shields.io/badge/license-MIT-00d68f?style=for-the-badge" alt="MIT License">
   </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/build-passing-brightgreen?style=for-the-badge" alt="Build Status">
-  </a>
+  <img src="https://img.shields.io/badge/version-2.1.0-a78bfa?style=for-the-badge" alt="Version 2.1.0">
   <a href="https://github.com/Amertos/Cyber-lab-PRO/stargazers">
-    <img src="https://img.shields.io/github/stars/Amertos/Cyber-lab-PRO?style=for-the-badge&color=gold" alt="Stars">
+    <img src="https://img.shields.io/github/stars/Amertos/Cyber-lab-PRO?style=for-the-badge&color=f5a524" alt="Stars">
   </a>
+  <img src="https://img.shields.io/badge/telemetry-none-ff5d5d?style=for-the-badge" alt="No telemetry">
 </p>
 
 <p align="center">
-  <i>"Understanding the attack is the first step to building the defense."</i>
+  <a href="#-whats-new-in-21">What's new</a> ·
+  <a href="#-why-this-repo-is-different">Why it is different</a> ·
+  <a href="#-the-27-modules">Modules</a> ·
+  <a href="#-installation">Installation</a> ·
+  <a href="#-how-a-session-feels">Demo</a> ·
+  <a href="#-faq">FAQ</a>
 </p>
 
-<hr>
+---
 
-## 📋 Table of Contents
+## 🌍 What is Cyber Lab PRO?
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Modules](#-modules)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [Screenshots](#-screenshots)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Disclaimer](#-disclaimer)
-- [Contact](#-contact)
+Cyber Lab PRO is a desktop security workbench for **Python learners, students and junior defenders**. It puts 27 practical tools in one fast, dark interface. Practice becomes a game: every action gives XP, ranks and achievements, so people keep going instead of closing the app.
 
-<hr>
+It is **not** a console for attacking other people's systems. Every offensive tool is a sandbox or a simulation. Every module ends with the defence that stops the attack.
 
-## 🌟 Overview
+> _"You cannot defend what you do not understand. So understand it — safely."_
 
-**Cyber Lab PRO** is a comprehensive, all-in-one cybersecurity education platform built with **Python** and **CustomTkinter**. It features 14 integrated security modules that demonstrate real-world vulnerabilities, attack vectors, and defense mechanisms — all accessible through a stunning, high-performance graphical interface.
+---
 
-Designed for **developers**, **students**, and **security enthusiasts**, this toolkit bridges the gap between theoretical cybersecurity concepts and hands-on practical experience.
+## 🚀 What's new in 2.1
 
-<hr>
+| Area | What changed |
+| :--- | :----------- |
+| **New: Breach Check** | Check a password against known breaches with the k-anonymity model. Only 5 characters of the hash leave your computer |
+| **New: Email Header Analyzer** | Catch sender mismatches and read SPF, DKIM and DMARC results from pasted headers |
+| **New: IOC Extractor** | Pull IPs, domains, URLs, hashes, emails and CVEs from text. Export defanged JSON or CSV |
+| **New: Subdomain Scanner** | A bundled wordlist plus threaded DNS lookups find forgotten portals |
+| **New: File Inspector** | Magic-byte type check, entropy score, printable strings and suspicious markers |
+| **New: Hardening Checklist** | 18 practical steps for real people, grouped by accounts, devices, network, browser and code. Progress is saved |
+| **Better UI** | Search box in the sidebar (`Ctrl+F`), achievement toasts, system check on the dashboard |
+| **Better reports** | Export the full site audit as Markdown or JSON |
+| **Module count** | 21 → 27, plus 2 new achievements (now 14) |
 
-## ✨ Features
+The 2.0 rebuild is still here: repaired startup, flat imports, thread-safe UI, XP profile and one-click audit.
 
-| Feature | Description |
-| :------ | :---------- |
-| 🎨 **Modern UI/UX** | Sleek dark-mode interface with a scrollable navigation sidebar and responsive layout |
-| ⚡ **Real-time Control** | Customizable brute-force simulator with adjustable speed slider and custom wordlist support |
-| 🌍 **Geographic Intelligence** | Track IP locations and ISP data instantly with interactive results |
-| 🖼️ **Steganography Engine** | Hide and extract secret messages inside image pixels with LSB encoding |
-| 🔒 **Privacy Protection** | Remove hidden GPS/device metadata from photos before sharing |
-| 🧩 **Modular Architecture** | Each tool is independently developed and easily extensible |
-| 📊 **Real-time Logging** | Live output console with color-coded results for all operations |
+---
 
-<hr>
+## 🏆 Why this repo is different
 
-## 🧩 Modules
+Most "cyber toolkit" repositories are a folder of scripts with a screenshot. This one is a product.
 
-All 14 modules are organized into logical categories for easy navigation and learning.
+### 🎯 Mission Mode
+- **XP** for completed actions, **7 ranks** from *Rookie* to *Legend*
+- **14 achievements**, from *First Contact* to *Sentinel*
+- **Day streak** and a **daily mission** that changes with the date
+- **Achievement toasts** that appear while you work
+- Stored in one local JSON file. No account, no cloud
+
+### 🏁 One-click Full Site Audit
+Type a domain and get one grade from 0 to 100:
+
+1. Six weighted security headers
+2. TLS certificate, protocol and cipher
+3. HTTP → HTTPS redirect
+4. `/.well-known/security.txt`
+5. Technology leaks in headers
+
+Then **export the report** as Markdown or JSON and send it to a teammate.
+
+### 🕵️ A breach check that respects privacy
+The Breach Check module uses the k-anonymity range API. It hashes the password, sends **only the first 5 characters**, and matches the rest on your computer. The service never sees the password or the full hash.
+
+### 🧬 A DNS client with no DNS library
+`dns_recon.py` builds raw DNS packets over UDP and parses compressed names itself. Real A, AAAA, MX, NS, TXT and CNAME answers with one less dependency.
+
+### 🧰 A defender's toolkit, not just attack demos
+IOC extraction with defanged output, email header triage, file entropy inspection, brute-force detection in logs, and a hardening checklist. These are the tasks junior analysts do on day one.
+
+### 🔒 Local-first by design
+No sign-in, no analytics, no uploads. Network calls happen only when you start them, against the host you type.
+
+---
+
+## 🧩 The 27 modules
 
 ### 🔐 Cryptography
-| Module | File | Description |
-| :----- | :--- | :---------- |
-| Password Strength Checker | `strength_checker.py` | Analyzes password strength with real-time entropy calculation and crack-time estimation |
-| Hash Generator | `hash_generator.py` | Generate MD5, SHA-1, SHA-256, SHA-512, and bcrypt hashes from text input |
-| MD5 Hash Cracker | `hash_cracker.py` | Dictionary-based MD5 hash cracking with rainbow table visualization |
-| Base64/HEX Encoder | `encoder.py` | Encode and decode text between Base64 and Hexadecimal formats |
+| # | Module | What it does |
+| :- | :----- | :----------- |
+| 1 | **Password Strength Lab** | Entropy, pattern checks, common-password blacklist and crack-time estimate |
+| 2 | **Password Generator** | Strong passwords and passphrases via `secrets` |
+| 3 | **Breach Check** | k-anonymity check against known breach data |
+| 4 | **Hash Lab** | MD5, SHA-1, SHA-256, SHA-512 and bcrypt with a safety verdict |
+| 5 | **Hash Cracker** | Dictionary attack with automatic algorithm detection |
+| 6 | **Encoder Suite** | Base64, hex, URL, binary, ROT13, reverse and auto-decode |
+| 7 | **JWT Inspector** | Decode tokens and flag `alg: none`, missing expiry, leaked claims |
 
-### 🌐 Network Security
-| Module | File | Description |
-| :----- | :--- | :---------- |
-| Port Scanner | `port_scanner.py` | Multi-threaded TCP port scanner with service detection (SYN & Connect scans) |
-| DNS Reconnaissance | `dns_recon.py` | DNS record enumeration including A, AAAA, MX, NS, TXT, and CNAME lookups |
-| IP Intelligence | `ip_info.py` | Geolocation lookup with ISP detection, coordinates, and ASN mapping |
-| HTTP Header Scan | `header_scan.py` | Analyze web server security headers for OWASP compliance |
+### 🌐 Network
+| # | Module | What it does |
+| :- | :----- | :----------- |
+| 8 | **Port Scanner** | Threaded TCP scan of `top`, a list or a range, with banners |
+| 9 | **DNS Recon** | Built-in UDP resolver for A, AAAA, MX, NS, TXT and CNAME |
+| 10 | **Subdomain Scanner** | 90-name wordlist, threaded lookups, live host list |
+| 11 | **IP Intelligence** | Country, city, ISP, ASN, coordinates and network type |
+| 12 | **Security Headers** | Six weighted checks, cookie flags, leaks and a letter grade |
+| 13 | **TLS Checker** | Subject, issuer, SANs, protocol, cipher and days to expiry |
+| 14 | **Full Site Audit** | Everything combined into one score, grade and fix list. Export to MD or JSON |
 
-### 🕵️ Data Security
-| Module | File | Description |
-| :----- | :--- | :---------- |
-| LSB Steganography | `stego.py` | Hide and extract secret messages inside PNG/BMP images using LSB encoding |
-| EXIF Metadata Extractor | `exif_tool.py` | Extract and remove EXIF metadata (GPS, device info) from image files |
+### 🕵️ Threat intelligence
+| # | Module | What it does |
+| :- | :----- | :----------- |
+| 15 | **Email Header Analyzer** | From/Reply-To/Return-Path mismatches, SPF/DKIM/DMARC, hop count |
+| 16 | **IOC Extractor** | IPs, domains, URLs, emails, hashes and CVEs, defanged, with JSON/CSV export |
+| 17 | **File Inspector** | Real type from magic bytes, entropy, strings and suspicious markers |
 
-### 🔨 Attack Simulations
-| Module | File | Description |
-| :----- | :--- | :---------- |
-| Brute Force Simulator | `brute_demo.py` | Customizable brute-force attack with real-time speed control and wordlist support |
-| Phishing Detector | `phishing_check.py` | Analyze URLs and emails for phishing indicators and risk scoring |
-| Malware Keylogger Sandbox | `key_sandbox.py` | Simulated keylogger behavior analysis in a controlled sandbox environment |
+### 🔐 Data and privacy
+| # | Module | What it does |
+| :- | :----- | :----------- |
+| 18 | **Steganography** | LSB hide and reveal in PNG/BMP with capacity checks |
+| 19 | **EXIF Metadata** | Read GPS and device data, then strip it into a clean copy |
+| 20 | **File Integrity** | MD5/SHA-1/SHA-256, verify a known hash, save and check a baseline |
+| 21 | **File Shredder** | 1–7 overwrite passes, confirmation and a pass log |
 
-### 🗑️ System Tools
-| Module | File | Description |
-| :----- | :--- | :---------- |
-| Secure File Shredder | `shredder.py` | Multi-pass secure file deletion with DoD 5220.22-M compliant wiping |
+### ⚔️ Attack lab (simulated and defensive)
+| # | Module | What it does |
+| :- | :----- | :----------- |
+| 22 | **Brute Force Demo** | Offline wordlist simulation with delay and lockout |
+| 23 | **Phishing Detector** | Keywords, URL tricks, typosquatting, punycode and defanged links |
+| 24 | **Log Analyzer** | Failure bursts per IP and successful logins that follow them |
+| 25 | **Keylogger Sandbox** | Safe keystroke demo and an honest explanation |
 
-<hr>
+### 🎓 Academy
+| # | Module | What it does |
+| :- | :----- | :----------- |
+| 26 | **Hardening Checklist** | 18 practical steps with saved progress and the *Sentinel* achievement |
+| 27 | **Security Quiz** | 12 questions with explanations. Perfect score unlocks *Scholar* |
 
-## 🚀 Installation
+Plus the **Operations Dashboard** (stats, mission, achievements, system check, activity) and an **About** page.
 
-### Prerequisites
-- **Python 3.8+** installed on your system
-- **pip** package manager
-- **Git** (for cloning)
+---
 
-### Step 1: Clone the Repository
+## 🖥️ Architecture
+
+```
+┌───────────────────────────────────────────────────────────────┐
+│                    app.py (CustomTkinter)                     │
+│  header · searchable sidebar · dashboard · 29 pages · status  │
+└──────────────┬─────────────────────────────┬──────────────────┘
+               │                             │
+       ┌───────▼────────┐           ┌────────▼─────────┐
+       │  core_profile  │           │  feature modules │
+       │  XP · ranks    │           │  breach · dns    │
+       │  achievements  │           │  tls · audit     │
+       │  checklist     │           │  ioc · email     │
+       │  daily mission │           │  inspector · …   │
+       └───────┬────────┘           └────────┬─────────┘
+               │                             │
+      ~/.cyber_lab_pro/           network only when you ask
+      profile.json
+      baselines.json
+```
+
+Scans run in worker threads. The UI reads a queue, so the window never freezes. The profile is written atomically.
+
+---
+
+## ⚡ Installation
+
+**You need:** Python 3.10 or newer, `pip`, and `git`.
 
 ```bash
 git clone https://github.com/Amertos/Cyber-lab-PRO.git
 cd Cyber-lab-PRO
-```
-
-### Step 2: Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-> **Requirements:** `customtkinter`, `pillow`, `bcrypt`, `requests`
-
-### Step 3: Launch the Application
-
-```bash
 python app.py
 ```
 
-> On Windows, you can also use `py app.py`
+On Windows use `py app.py`. On Linux the GUI may need `python3-tk`:
 
-<hr>
+```bash
+sudo apt install python3-tk
+```
 
-## 🎮 Usage
+### Dependencies (four)
+| Package | Used for |
+| :------ | :------- |
+| `customtkinter` | Desktop interface |
+| `pillow` | Steganography and EXIF |
+| `requests` | Headers, TLS redirect, IP lookup, breach check |
+| `bcrypt` | Real password hashing in Hash Lab |
 
-1. **Launch** the application using the command above.
-2. **Navigate** through the sidebar to explore available tools.
-3. **Select** a module to open its interface in the main panel.
-4. **Follow** the on-screen instructions for each tool.
-5. **Monitor** results in the real-time output console.
+DNS, TLS, port scanning, JWT, logs, email headers, IOC extraction, subdomains, file inspection and the checklist use the **standard library only**.
 
-> 💡 **Pro Tip:** Start with the **Password Strength Checker** and **Hash Generator** to familiarize yourself with the interface before exploring advanced modules.
+---
 
-<hr>
+## 🎮 How a session feels
 
-## 📸 Screenshots
+1. **Open the app.** The dashboard shows rank, streak, mission and a system check.
+2. **Press `Ctrl+F`.** Search "audit". The sidebar filters to the tool you need.
+3. **Run a Full Site Audit** on your own site. Read the fix list. Export it.
+4. **Test a password** you thought was strong. Check it against breaches.
+5. **Paste a suspicious email header.** See the Reply-To mismatch.
+6. **Drop a strange file into File Inspector.** See high entropy and shell strings.
+7. **Finish the Hardening Checklist.** Earn *Sentinel* and a toast.
+8. **Take the quiz** and come back tomorrow for the streak.
 
-> *Launch the application to experience the full Cyber Dark-themed interface locally.*
+### Example audit report
 
-| Dashboard | Network Tools | Cryptography |
-| :-------: | :-----------: | :----------: |
-| _(Coming soon)_ | _(Coming soon)_ | _(Coming soon)_ |
+```
+Grade B · 78/100
 
-<hr>
+[36/40] Security headers
+    Header grade A. Missing: Permissions-Policy
+[25/25] TLS certificate
+    TLSv1.3 with TLS_AES_256_GCM_SHA384 (256 bit). Valid for 71 more days.
+[15/15] HTTPS enforcement
+    HTTP redirects to HTTPS (301).
+[0/10]  security.txt
+    No valid security.txt at /.well-known/security.txt.
+[10/10] Information leaks
+    No technology fingerprints in headers.
+```
 
-## 📁 Project Structure
+Real output depends on the site you test.
+
+---
+
+## 📁 Project layout
 
 ```
 Cyber-lab-PRO/
-├── app.py                     # Main application entry point
-├── brute_demo.py              # Brute force simulator
-├── dns_recon.py               # DNS reconnaissance tool
-├── encoder.py                 # Base64/HEX encoder/decoder
-├── exif_tool.py               # EXIF metadata extractor
-├── hash_cracker.py            # MD5 hash cracker
-├── hash_generator.py          # Hash generator
-├── header_scan.py             # HTTP header security scanner
-├── ip_info.py                 # IP intelligence & geolocation
-├── key_sandbox.py             # Keylogger sandbox simulation
-├── phishing_check.py          # Phishing URL/email detector
-├── port_scanner.py            # TCP port scanner
-├── shredder.py                # Secure file shredder
-├── stego.py                   # LSB steganography tool
-├── strength_checker.py        # Password strength analyzer
-├── cybersec_lab_banner.png    # Application banner image
-├── attacks.md                 # Documentation of attack vectors
-├── requirements.txt           # Python dependencies
-├── LICENSE                    # MIT License
-└── README.md                  # Project documentation
+├── app.py                     # Window, 29 pages, threading, search, toasts
+├── core_profile.py            # XP, ranks, achievements, streak, checklist
+├── strength_checker.py        # Entropy and crack time
+├── password_generator.py      # secrets-based generator
+├── breach_check.py            # k-anonymity breach lookup
+├── hash_generator.py          # Multi-algorithm hashing
+├── hash_cracker.py            # Dictionary attack
+├── encoder.py                 # Base64 / hex / URL / binary / ROT13
+├── jwt_inspector.py           # JWT decode and checks
+├── port_scanner.py            # Threaded scanner
+├── dns_recon.py               # Raw UDP DNS client
+├── subdomain_enum.py          # Wordlist + threaded lookups
+├── ip_info.py                 # IP geolocation
+├── header_scan.py             # Header scoring
+├── tls_checker.py             # Certificate inspection
+├── site_audit.py              # One-click audit
+├── email_header_analyzer.py   # SPF/DKIM/DMARC and sender checks
+├── ioc_extractor.py           # Indicator extraction and export
+├── file_inspector.py          # Magic bytes, entropy, strings
+├── stego.py                   # LSB steganography
+├── exif_tool.py               # EXIF read and strip
+├── file_integrity.py          # Hashing and baselines
+├── shredder.py                # Multi-pass deletion
+├── brute_demo.py              # Safe brute-force simulation
+├── phishing_check.py          # Phishing heuristics
+├── log_analyzer.py            # Brute-force detection
+├── key_sandbox.py             # Keylogger simulation
+├── hardening.py               # Personal security checklist
+├── cyber_quiz.py              # Academy questions
+├── wordlists/
+│   ├── top-100.txt            # Password demo list
+│   └── subdomains.txt         # Subdomain wordlist
+├── attacks.md                 # Attack theory and defences
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
-<hr>
+---
 
-## 🛠️ Technologies Used
+## ❓ FAQ
 
-| Technology | Purpose |
-| :--------- | :------ |
-| [Python 3](https://www.python.org/) | Core programming language |
-| [CustomTkinter](https://customtkinter.tomschimansky.com/) | Modern UI framework for desktop applications |
-| [Pillow (PIL)](https://python-pillow.org/) | Image processing for steganography and EXIF handling |
-| [bcrypt](https://pypi.org/project/bcrypt/) | Secure password hashing and verification |
-| [Requests](https://requests.readthedocs.io/) | HTTP client for IP intelligence and header scanning |
+**Is this legal to use?**
+The tools are legal. Using them on systems without permission is not. Scan your own machine, your own site, or a lab you were given.
 
-<hr>
+**Does it send my data anywhere?**
+No analytics or accounts. The breach check sends only 5 hash characters. IP intelligence contacts ip-api.com. Everything else stays local.
+
+**Why does the hash cracker only try a wordlist?**
+The lesson is salts and slow hashing, not a hot CPU. The bundled list keeps demos instant.
+
+**Why did my hidden message disappear?**
+You saved as JPEG. JPEG discards the bits that carry it. Use PNG or BMP.
+
+**Can I add a module?**
+Copy a module, return a dict or list, add a page method to `app.py`, and add one line to the sidebar list. That is it.
+
+---
 
 ## 🗺️ Roadmap
 
-- [x] Core application framework
+- [x] Reliable startup and 27 tools
+- [x] XP, ranks, 14 achievements, daily mission
+- [x] One-click site audit with report export
+- [x] Privacy-preserving breach check
+- [x] Threat-intel tools and hardening checklist
+- [x] Searchable sidebar and achievement toasts
+- [ ] PDF report export
+- [ ] Custom wordlists with progress bars
+- [ ] Light theme and compact layout
+- [ ] More quiz packs and guided labs
+
+Open an issue with the module you want next.
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repo and create a branch.
+2. Prefer the standard library where possible.
+3. Test with `python app.py`.
+4. Say what your change does and how you checked it.
+
+Small, focused pull requests get merged fastest.
+
+---
+
+## 📜 License
+
+MIT. See [LICENSE](LICENSE).
+
+---
+
+## ⚠️ Disclaimer
+
+Cyber Lab PRO is for **education and authorised testing only**. You are responsible for how you use it. Never scan, probe or attack a system you do not own or have written permission to test. The attack modules are simulations and do not target real services.
+
+---
+
+## ⭐ If this helped you
+
+Give the repo a star. It is the cheapest way to tell me the next module is worth building.
+
+<p align="center">
+  Built by <a href="https://github.com/Amertos">Amer Biberović (Amertos)</a><br>
+  <sub>Understand the attack. Build the defence.</sub>
+</p>
