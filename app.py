@@ -23,6 +23,7 @@ import file_integrity
 import hardening
 import hash_cracker
 import hash_generator
+import hash_id
 import header_scan
 import ioc_extractor
 import ip_info
@@ -38,6 +39,7 @@ import stego
 import strength_checker
 import subdomain_enum
 import tls_checker
+import totp_tool
 
 FONT = "Segoe UI"
 MONO = "Consolas"
@@ -54,7 +56,7 @@ WARN = "#f5a524"
 DANGER = "#ff5d5d"
 PURPLE = "#a78bfa"
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 SAMPLE_EMAIL = """From: "PayPal Security" <service@paypa1-secure.tk>
 Reply-To: recovery@mail-relay.example
@@ -91,7 +93,7 @@ def _read_file_dialog():
 class App(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("Cyber Lab PRO 2.1")
+        self.title("Cyber Lab PRO 2.2")
         self.geometry("1280x840")
         self.minsize(1080, 700)
         self.configure(fg_color=BG)
@@ -110,6 +112,7 @@ class App(ctk.CTk):
         self.content.grid(row=1, column=1, sticky="nsew")
 
         self.show("home")
+        self.after(900, self._pulse)
 
     # ------------------------------------------------------------------ layout
     def _build_header(self):
@@ -133,6 +136,7 @@ class App(ctk.CTk):
                                          fg_color="#1b2735")
         self.xp_bar.pack(side="right", padx=(0, 10), pady=8)
         self.xp_bar.set(0)
+        self._xp_shown = 0.0
 
     def _build_sidebar(self):
         side = ctk.CTkFrame(self, width=236, corner_radius=0, fg_color=PANEL)
@@ -161,6 +165,8 @@ class App(ctk.CTk):
                 ("🔓", "Hash Cracker", "cracker"),
                 ("🔁", "Encoder Suite", "encoder"),
                 ("🎫", "JWT Inspector", "jwt"),
+                ("🔐", "Authenticator (2FA)", "totp"),
+                ("🔎", "Hash Identifier", "hashid"),
             ]),
             ("NETWORK", [
                 ("📡", "Port Scanner", "ports"),
@@ -227,14 +233,54 @@ class App(ctk.CTk):
         bar = ctk.CTkFrame(self, height=26, corner_radius=0, fg_color=PANEL)
         bar.grid(row=2, column=0, columnspan=2, sticky="ew")
         bar.grid_propagate(False)
+        self.pulse_label = ctk.CTkLabel(bar, text="●", font=(FONT, 10), text_color=ACCENT)
+        self.pulse_label.pack(side="left", padx=(16, 4), pady=4)
         self.status_label = ctk.CTkLabel(bar, text="Ready.", font=(FONT, 10), text_color=MUTED,
                                          anchor="w")
-        self.status_label.pack(side="left", padx=16, pady=4)
+        self.status_label.pack(side="left", pady=4)
+        self._pulse_on = True
         ctk.CTkLabel(bar, text="Educational use only. No telemetry.", font=(FONT, 10),
                      text_color="#4a5666").pack(side="right", padx=16, pady=4)
 
     def set_status(self, text):
         self.status_label.configure(text=text)
+
+    def _pulse(self):
+        """Soft heartbeat on the status bar. Shows that the app is alive."""
+        try:
+            if not self.pulse_label.winfo_exists():
+                return
+            self.pulse_label.configure(text_color=ACCENT if self._pulse_on else "#0d3b2c")
+            self._pulse_on = not self._pulse_on
+        except Exception:
+            return
+        self.after(1100, self._pulse)
+
+    def _count_up(self, label, target_text, duration=650):
+        """Animate the leading number in a label from zero to its value."""
+        import re as _re
+        match = _re.match(r"^(\d+)(.*)$", str(target_text))
+        if not match:
+            label.configure(text=str(target_text))
+            return
+        target = int(match.group(1))
+        rest = match.group(2)
+        steps = 18
+        delay = max(12, int(duration / steps))
+
+        def tick(step=0):
+            try:
+                if not label.winfo_exists():
+                    return
+                if step >= steps:
+                    label.configure(text=str(target_text))
+                    return
+                label.configure(text=f"{int(target * step / steps)}{rest}")
+            except Exception:
+                return
+            self.after(delay, lambda: tick(step + 1))
+
+        tick(0)
 
     def _toast(self, title, message):
         previous = getattr(self, "_toast_frame", None)
@@ -245,7 +291,16 @@ class App(ctk.CTk):
                 pass
         frame = ctk.CTkFrame(self, corner_radius=10, fg_color="#0f2a1e",
                              border_width=1, border_color=ACCENT)
-        frame.place(relx=1.0, x=-24, y=76, anchor="ne")
+        offset = 380
+
+        def place_at(shift):
+            try:
+                if frame.winfo_exists():
+                    frame.place(relx=1.0, x=-24 + shift, y=76, anchor="ne")
+            except Exception:
+                pass
+
+        place_at(offset)
         ctk.CTkLabel(frame, text="★  ACHIEVEMENT UNLOCKED", font=(FONT, 9, "bold"),
                      text_color=ACCENT).pack(anchor="w", padx=14, pady=(10, 0))
         ctk.CTkLabel(frame, text=title, font=(FONT, 14, "bold"),
@@ -254,19 +309,30 @@ class App(ctk.CTk):
                      wraplength=260, justify="left").pack(anchor="w", padx=14, pady=(0, 10))
         self._toast_frame = frame
 
-        def close():
-            try:
-                if frame.winfo_exists():
-                    frame.destroy()
-            except Exception:
-                pass
+        def slide_in(step=0, steps=9):
+            if step > steps:
+                return
+            place_at(int(offset * (1 - step / steps)))
+            self.after(14, lambda: slide_in(step + 1, steps))
 
-        self.after(4200, close)
+        def slide_out(step=0, steps=9):
+            if step >= steps:
+                try:
+                    frame.destroy()
+                except Exception:
+                    pass
+                return
+            place_at(int(offset * step / steps))
+            self.after(14, lambda: slide_out(step + 1, steps))
+
+        slide_in()
+        self.after(4300, slide_out)
 
     # ------------------------------------------------------------------ helpers
     def _page(self, title, subtitle):
         frame = ctk.CTkScrollableFrame(self.content, fg_color="transparent")
         frame.pack(fill="both", expand=True, padx=18, pady=8)
+        self._last_page = frame
         ctk.CTkLabel(frame, text=title, font=(FONT, 24, "bold"), text_color=TEXT,
                      anchor="w").pack(fill="x")
         ctk.CTkLabel(frame, text=subtitle, font=(FONT, 12), text_color=MUTED, anchor="w",
@@ -312,8 +378,24 @@ class App(ctk.CTk):
     def _refresh_header(self):
         data = profile.summary()
         span = max(data["rank_ceil"] - data["rank_floor"], 1)
-        value = (data["xp"] - data["rank_floor"]) / span
-        self.xp_bar.set(min(1.0, max(0.0, value)))
+        target = min(1.0, max(0.0, (data["xp"] - data["rank_floor"]) / span))
+        start = getattr(self, "_xp_shown", 0.0)
+        steps = 16
+
+        def tick(step=0):
+            try:
+                if not self.xp_bar.winfo_exists():
+                    return
+                if step >= steps:
+                    self.xp_bar.set(target)
+                    self._xp_shown = target
+                    return
+                self.xp_bar.set(start + (target - start) * step / steps)
+            except Exception:
+                return
+            self.after(18, lambda: tick(step + 1))
+
+        tick(0)
         self.rank_label.configure(text=f"{data['rank']} · {data['xp']} XP")
 
     def _task(self, work, on_done, on_log=None):
@@ -355,6 +437,27 @@ class App(ctk.CTk):
             button.configure(fg_color="#1b2735" if k == key else "transparent")
         self.current = key
         builder()
+        if getattr(self, "_last_page", None) is not None:
+            self._slide_page(self._last_page)
+
+    def _slide_page(self, frame):
+        """Slide a new page in from the right edge."""
+        steps = 8
+
+        def step(index=0):
+            try:
+                if not frame.winfo_exists():
+                    return
+                if index >= steps:
+                    frame.pack_configure(padx=18, pady=8)
+                    return
+                shift = int(42 * (1 - index / steps))
+                frame.pack_configure(padx=18 + shift, pady=8)
+            except Exception:
+                return
+            self.after(14, lambda: step(index + 1))
+
+        step(0)
 
     # ------------------------------------------------------------------ home
     def page_home(self):
@@ -377,7 +480,9 @@ class App(ctk.CTk):
             box = ctk.CTkFrame(stats, corner_radius=12, fg_color=CARD, border_width=1,
                                border_color=BORDER)
             box.grid(row=0, column=index, sticky="nsew", padx=(0 if index == 0 else 6, 0))
-            ctk.CTkLabel(box, text=value, font=(FONT, 26, "bold"), text_color=color).pack(pady=(12, 0))
+            value_label = ctk.CTkLabel(box, text=value, font=(FONT, 26, "bold"), text_color=color)
+            value_label.pack(pady=(12, 0))
+            self._count_up(value_label, value)
             ctk.CTkLabel(box, text=label, font=(FONT, 9, "bold"), text_color=MUTED).pack()
             ctk.CTkLabel(box, text=sub, font=(FONT, 10), text_color=MUTED).pack(pady=(0, 12))
 
@@ -565,6 +670,47 @@ class App(ctk.CTk):
         ctk.CTkButton(body, text="Generate", fg_color=ACCENT, text_color="#04120c",
                       font=(FONT, 12, "bold"), command=lambda: run()).pack(anchor="w", pady=(8, 0))
 
+    def page_hashid(self):
+        page = self._page("Hash Identifier",
+                          "Paste a hash. The tool names the likely algorithms from the format and length, offline.")
+        body = self._card(page, "Hash value")
+        entry = ctk.CTkEntry(body, placeholder_text="e.g. 5f4dcc3b5aa765d61d8327deb882cf99",
+                             height=38, font=(MONO, 12))
+        entry.pack(fill="x")
+        verdict = ctk.CTkLabel(body, text="", font=(FONT, 16, "bold"), anchor="w",
+                               wraplength=780, justify="left")
+        verdict.pack(fill="x", pady=6)
+        output = self._output(body, 230)
+
+        def run():
+            data = hash_id.identify(entry.get())
+            output.delete("1.0", "end")
+            if "error" in data:
+                verdict.configure(text=data["error"], text_color=WARN)
+                return
+            if data["candidates"]:
+                top = data["candidates"][0]
+                verdict.configure(text=f"Most likely: {top['name']}  ·  {data['length']} characters",
+                                  text_color=ACCENT)
+            else:
+                verdict.configure(text="No common hash matched.", text_color=WARN)
+            for item in data["candidates"]:
+                output.insert("end", f"{item['name']:<26} {item['confidence']:<7} {item['note']}\n")
+            if data["notes"]:
+                output.insert("end", "\nNotes\n" + "\n".join("  - " + n for n in data["notes"]))
+            self._award("Hash Identifier", 15, "Identified a hash format", "fingerprinter")
+
+        entry.bind("<Return>", lambda event: run())
+        ctk.CTkButton(body, text="Identify hash", fg_color=ACCENT, text_color="#04120c",
+                      font=(FONT, 12, "bold"), command=lambda: run()).pack(anchor="w", pady=(4, 0))
+
+        tip = self._card(page, "Why the format matters")
+        ctk.CTkLabel(tip, text="Unsalted MD5 and SHA-1 are fast to crack with a wordlist. For passwords "
+                              "use bcrypt, scrypt or Argon2 with a random salt. A hash is not encryption: "
+                              "you cannot reverse it, only guess the input.",
+                     font=(FONT, 11), text_color=MUTED, wraplength=780, justify="left",
+                     anchor="w").pack(fill="x")
+
     def page_cracker(self):
         page = self._page("Hash Cracker",
                           "Dictionary attack against unsalted hashes. MD5, SHA-1, SHA-256 and SHA-512 are detected automatically.")
@@ -683,6 +829,77 @@ class App(ctk.CTk):
 
         ctk.CTkButton(body, text="Inspect token", fg_color=ACCENT, text_color="#04120c",
                       font=(FONT, 12, "bold"), command=lambda: run()).pack(anchor="w")
+
+    def page_totp(self):
+        page = self._page("Authenticator (2FA)",
+                          "Generate six-digit two-factor codes on this computer. Paste a Base32 secret "
+                          "or a full otpauth:// link. Codes rotate every 30 seconds.")
+        body = self._card(page, "Secret key")
+        entry = ctk.CTkEntry(body, placeholder_text="JBSWY3DPEHPK3PXP  or  otpauth://totp/...",
+                             height=38, font=(MONO, 12))
+        entry.pack(fill="x")
+        hint = ctk.CTkLabel(body, text="Tip: the demo key below is public. Never paste a real key "
+                                      "into a shared machine.",
+                            font=(FONT, 10), text_color=MUTED, anchor="w",
+                            wraplength=780, justify="left")
+        hint.pack(fill="x", pady=(4, 0))
+
+        code_card = self._card(page, "Your current code")
+        code = ctk.CTkLabel(code_card, text="--- ---", font=(MONO, 44, "bold"),
+                            text_color=ACCENT)
+        code.pack(pady=(4, 0))
+        seconds = ctk.CTkLabel(code_card, text="", font=(FONT, 11), text_color=MUTED)
+        seconds.pack()
+        bar = ctk.CTkProgressBar(code_card, height=8, progress_color=ACCENT, fg_color="#1b2735")
+        bar.pack(fill="x", pady=(6, 2))
+        bar.set(0)
+        state = {"awarded": False}
+
+        def copy_code():
+            value = code.cget("text").replace(" ", "")
+            if value.isdigit():
+                self.clipboard_clear()
+                self.clipboard_append(value)
+                self.set_status("Code copied to clipboard.")
+
+        def tick():
+            if self.current != "totp" or not code.winfo_exists():
+                return
+            secret = entry.get().strip()
+            if secret:
+                try:
+                    code.configure(text=totp_tool.generate(secret))
+                    left = totp_tool.seconds_left()
+                    seconds.configure(text=f"New code in {left}s", text_color=MUTED)
+                    bar.configure(progress_color=DANGER if left <= 5 else ACCENT)
+                    bar.set(left / 30)
+                    hint.configure(text="Codes are computed locally with HMAC-SHA1 (RFC 6238).",
+                                   text_color=MUTED)
+                    if not state["awarded"]:
+                        state["awarded"] = True
+                        self._award("Authenticator", 15, "Generated a 2FA code", "timekeeper")
+                except totp_tool.TotpError as exc:
+                    code.configure(text="--- ---")
+                    hint.configure(text=str(exc), text_color=DANGER)
+                    bar.set(0)
+                    seconds.configure(text="")
+            else:
+                code.configure(text="--- ---")
+                bar.set(0)
+                seconds.configure(text="")
+            self.after(250, tick)
+
+        buttons = self._row(body)
+        ctk.CTkButton(buttons, text="Copy code", fg_color=ACCENT, text_color="#04120c",
+                      font=(FONT, 12, "bold"), command=copy_code).pack(side="left", padx=(0, 8))
+
+        def load_demo():
+            entry.delete(0, "end")
+            entry.insert(0, "JBSWY3DPEHPK3PXP")
+
+        ctk.CTkButton(buttons, text="Load demo key", fg_color=BORDER,
+                      command=load_demo).pack(side="left")
+        tick()
 
     # ------------------------------------------------------------------ network
     def page_ports(self):

@@ -5,7 +5,7 @@
 <h1 align="center">🛡️ Cyber Lab PRO</h1>
 
 <p align="center">
-  <strong>27 security tools. One desktop lab. Zero telemetry. Real progress.</strong><br>
+  <strong>29 security tools. One desktop lab. Zero telemetry. Real progress.</strong><br>
   <em>Learn how attacks work by running them safely. Learn how defences work by watching them stop the attack.</em>
 </p>
 
@@ -16,7 +16,7 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-00d68f?style=for-the-badge" alt="MIT License">
   </a>
-  <img src="https://img.shields.io/badge/version-2.1.0-a78bfa?style=for-the-badge" alt="Version 2.1.0">
+  <img src="https://img.shields.io/badge/version-2.2.0-a78bfa?style=for-the-badge" alt="Version 2.2.0">
   <a href="https://github.com/Amertos/Cyber-lab-PRO/stargazers">
     <img src="https://img.shields.io/github/stars/Amertos/Cyber-lab-PRO?style=for-the-badge&color=f5a524" alt="Stars">
   </a>
@@ -24,9 +24,9 @@
 </p>
 
 <p align="center">
-  <a href="#-whats-new-in-21">What's new</a> ·
+  <a href="#-whats-new-in-22">What's new</a> ·
   <a href="#-why-this-repo-is-different">Why it is different</a> ·
-  <a href="#-the-27-modules">Modules</a> ·
+  <a href="#-the-29-modules">Modules</a> ·
   <a href="#-installation">Installation</a> ·
   <a href="#-how-a-session-feels">Demo</a> ·
   <a href="#-faq">FAQ</a>
@@ -36,7 +36,7 @@
 
 ## 🌍 What is Cyber Lab PRO?
 
-Cyber Lab PRO is a desktop security workbench for **Python learners, students and junior defenders**. It puts 27 practical tools in one fast, dark interface. Practice becomes a game: every action gives XP, ranks and achievements, so people keep going instead of closing the app.
+Cyber Lab PRO is a desktop security workbench for **Python learners, students and junior defenders**. It puts 29 practical tools in one fast, dark interface. Practice becomes a game: every action gives XP, ranks and achievements, so people keep going instead of closing the app.
 
 It is **not** a console for attacking other people's systems. Every offensive tool is a sandbox or a simulation. Every module ends with the defence that stops the attack.
 
@@ -44,21 +44,17 @@ It is **not** a console for attacking other people's systems. Every offensive to
 
 ---
 
-## 🚀 What's new in 2.1
+## 🚀 What's new in 2.2
 
 | Area | What changed |
 | :--- | :----------- |
-| **New: Breach Check** | Check a password against known breaches with the k-anonymity model. Only 5 characters of the hash leave your computer |
-| **New: Email Header Analyzer** | Catch sender mismatches and read SPF, DKIM and DMARC results from pasted headers |
-| **New: IOC Extractor** | Pull IPs, domains, URLs, hashes, emails and CVEs from text. Export defanged JSON or CSV |
-| **New: Subdomain Scanner** | A bundled wordlist plus threaded DNS lookups find forgotten portals |
-| **New: File Inspector** | Magic-byte type check, entropy score, printable strings and suspicious markers |
-| **New: Hardening Checklist** | 18 practical steps for real people, grouped by accounts, devices, network, browser and code. Progress is saved |
-| **Better UI** | Search box in the sidebar (`Ctrl+F`), achievement toasts, system check on the dashboard |
-| **Better reports** | Export the full site audit as Markdown or JSON |
-| **Module count** | 21 → 27, plus 2 new achievements (now 14) |
+| **New: Authenticator (2FA)** | Generate six-digit TOTP codes locally from a Base32 secret or an `otpauth://` link. A live countdown shows when the code changes |
+| **New: Hash Identifier** | Paste a hash and name the likely algorithm from its prefix and length, fully offline |
+| **Smoother UI** | Pages slide in, the XP bar fills slowly, dashboard numbers count up, toasts glide in and the status dot pulses |
+| **New achievements** | *Time Keeper* and *Fingerprinter* (now 16) |
+| **Module count** | 27 → 29 |
 
-The 2.0 rebuild is still here: repaired startup, flat imports, thread-safe UI, XP profile and one-click audit.
+The 2.1 release added breach check, email headers, IOC extraction, subdomain scanning, file inspection, the hardening checklist, sidebar search and report export. The 2.0 rebuild added the repaired startup, flat imports, thread-safe UI, XP profile and one-click audit.
 
 ---
 
@@ -68,7 +64,7 @@ Most "cyber toolkit" repositories are a folder of scripts with a screenshot. Thi
 
 ### 🎯 Mission Mode
 - **XP** for completed actions, **7 ranks** from *Rookie* to *Legend*
-- **14 achievements**, from *First Contact* to *Sentinel*
+- **16 achievements**, from *First Contact* to *Sentinel*
 - **Day streak** and a **daily mission** that changes with the date
 - **Achievement toasts** that appear while you work
 - Stored in one local JSON file. No account, no cloud
@@ -98,7 +94,7 @@ No sign-in, no analytics, no uploads. Network calls happen only when you start t
 
 ---
 
-## 🧩 The 27 modules
+## 🧩 The 29 modules
 
 ### 🔐 Cryptography
 | # | Module | What it does |
@@ -107,49 +103,51 @@ No sign-in, no analytics, no uploads. Network calls happen only when you start t
 | 2 | **Password Generator** | Strong passwords and passphrases via `secrets` |
 | 3 | **Breach Check** | k-anonymity check against known breach data |
 | 4 | **Hash Lab** | MD5, SHA-1, SHA-256, SHA-512 and bcrypt with a safety verdict |
-| 5 | **Hash Cracker** | Dictionary attack with automatic algorithm detection |
-| 6 | **Encoder Suite** | Base64, hex, URL, binary, ROT13, reverse and auto-decode |
-| 7 | **JWT Inspector** | Decode tokens and flag `alg: none`, missing expiry, leaked claims |
+| 5 | **Hash Identifier** | Names the likely algorithm from the hash prefix and length, offline |
+| 6 | **Hash Cracker** | Dictionary attack with automatic algorithm detection |
+| 7 | **Encoder Suite** | Base64, hex, URL, binary, ROT13, reverse and auto-decode |
+| 8 | **JWT Inspector** | Decode tokens and flag `alg: none`, missing expiry, leaked claims |
+| 9 | **Authenticator (2FA)** | Local TOTP codes from a secret or `otpauth://` link, with a countdown |
 
 ### 🌐 Network
 | # | Module | What it does |
 | :- | :----- | :----------- |
-| 8 | **Port Scanner** | Threaded TCP scan of `top`, a list or a range, with banners |
-| 9 | **DNS Recon** | Built-in UDP resolver for A, AAAA, MX, NS, TXT and CNAME |
-| 10 | **Subdomain Scanner** | 90-name wordlist, threaded lookups, live host list |
-| 11 | **IP Intelligence** | Country, city, ISP, ASN, coordinates and network type |
-| 12 | **Security Headers** | Six weighted checks, cookie flags, leaks and a letter grade |
-| 13 | **TLS Checker** | Subject, issuer, SANs, protocol, cipher and days to expiry |
-| 14 | **Full Site Audit** | Everything combined into one score, grade and fix list. Export to MD or JSON |
+| 10 | **Port Scanner** | Threaded TCP scan of `top`, a list or a range, with banners |
+| 11 | **DNS Recon** | Built-in UDP resolver for A, AAAA, MX, NS, TXT and CNAME |
+| 12 | **Subdomain Scanner** | 90-name wordlist, threaded lookups, live host list |
+| 13 | **IP Intelligence** | Country, city, ISP, ASN, coordinates and network type |
+| 14 | **Security Headers** | Six weighted checks, cookie flags, leaks and a letter grade |
+| 15 | **TLS Checker** | Subject, issuer, SANs, protocol, cipher and days to expiry |
+| 16 | **Full Site Audit** | Everything combined into one score, grade and fix list. Export to MD or JSON |
 
 ### 🕵️ Threat intelligence
 | # | Module | What it does |
 | :- | :----- | :----------- |
-| 15 | **Email Header Analyzer** | From/Reply-To/Return-Path mismatches, SPF/DKIM/DMARC, hop count |
-| 16 | **IOC Extractor** | IPs, domains, URLs, emails, hashes and CVEs, defanged, with JSON/CSV export |
-| 17 | **File Inspector** | Real type from magic bytes, entropy, strings and suspicious markers |
+| 17 | **Email Header Analyzer** | From/Reply-To/Return-Path mismatches, SPF/DKIM/DMARC, hop count |
+| 18 | **IOC Extractor** | IPs, domains, URLs, emails, hashes and CVEs, defanged, with JSON/CSV export |
+| 19 | **File Inspector** | Real type from magic bytes, entropy, strings and suspicious markers |
 
 ### 🔐 Data and privacy
 | # | Module | What it does |
 | :- | :----- | :----------- |
-| 18 | **Steganography** | LSB hide and reveal in PNG/BMP with capacity checks |
-| 19 | **EXIF Metadata** | Read GPS and device data, then strip it into a clean copy |
-| 20 | **File Integrity** | MD5/SHA-1/SHA-256, verify a known hash, save and check a baseline |
-| 21 | **File Shredder** | 1–7 overwrite passes, confirmation and a pass log |
+| 20 | **Steganography** | LSB hide and reveal in PNG/BMP with capacity checks |
+| 21 | **EXIF Metadata** | Read GPS and device data, then strip it into a clean copy |
+| 22 | **File Integrity** | MD5/SHA-1/SHA-256, verify a known hash, save and check a baseline |
+| 23 | **File Shredder** | 1–7 overwrite passes, confirmation and a pass log |
 
 ### ⚔️ Attack lab (simulated and defensive)
 | # | Module | What it does |
 | :- | :----- | :----------- |
-| 22 | **Brute Force Demo** | Offline wordlist simulation with delay and lockout |
-| 23 | **Phishing Detector** | Keywords, URL tricks, typosquatting, punycode and defanged links |
-| 24 | **Log Analyzer** | Failure bursts per IP and successful logins that follow them |
-| 25 | **Keylogger Sandbox** | Safe keystroke demo and an honest explanation |
+| 24 | **Brute Force Demo** | Offline wordlist simulation with delay and lockout |
+| 25 | **Phishing Detector** | Keywords, URL tricks, typosquatting, punycode and defanged links |
+| 26 | **Log Analyzer** | Failure bursts per IP and successful logins that follow them |
+| 27 | **Keylogger Sandbox** | Safe keystroke demo and an honest explanation |
 
 ### 🎓 Academy
 | # | Module | What it does |
 | :- | :----- | :----------- |
-| 26 | **Hardening Checklist** | 18 practical steps with saved progress and the *Sentinel* achievement |
-| 27 | **Security Quiz** | 12 questions with explanations. Perfect score unlocks *Scholar* |
+| 28 | **Hardening Checklist** | 18 practical steps with saved progress and the *Sentinel* achievement |
+| 29 | **Security Quiz** | 12 questions with explanations. Perfect score unlocks *Scholar* |
 
 Plus the **Operations Dashboard** (stats, mission, achievements, system check, activity) and an **About** page.
 
@@ -160,7 +158,7 @@ Plus the **Operations Dashboard** (stats, mission, achievements, system check, a
 ```
 ┌───────────────────────────────────────────────────────────────┐
 │                    app.py (CustomTkinter)                     │
-│  header · searchable sidebar · dashboard · 29 pages · status  │
+│  header · searchable sidebar · dashboard · 31 pages · status  │
 └──────────────┬─────────────────────────────┬──────────────────┘
                │                             │
        ┌───────▼────────┐           ┌────────▼─────────┐
@@ -245,12 +243,14 @@ Real output depends on the site you test.
 
 ```
 Cyber-lab-PRO/
-├── app.py                     # Window, 29 pages, threading, search, toasts
+├── app.py                     # Window, 31 pages, threading, search, toasts
 ├── core_profile.py            # XP, ranks, achievements, streak, checklist
 ├── strength_checker.py        # Entropy and crack time
 ├── password_generator.py      # secrets-based generator
 ├── breach_check.py            # k-anonymity breach lookup
 ├── hash_generator.py          # Multi-algorithm hashing
+├── hash_id.py                 # Offline hash format identifier
+├── totp_tool.py               # Local RFC 6238 two-factor codes
 ├── hash_cracker.py            # Dictionary attack
 ├── encoder.py                 # Base64 / hex / URL / binary / ROT13
 ├── jwt_inspector.py           # JWT decode and checks
@@ -307,11 +307,13 @@ Copy a module, return a dict or list, add a page method to `app.py`, and add one
 ## 🗺️ Roadmap
 
 - [x] Reliable startup and 27 tools
-- [x] XP, ranks, 14 achievements, daily mission
+- [x] XP, ranks, 16 achievements, daily mission
 - [x] One-click site audit with report export
 - [x] Privacy-preserving breach check
 - [x] Threat-intel tools and hardening checklist
 - [x] Searchable sidebar and achievement toasts
+- [x] Page transitions, animated XP bar, counting stats and pulsing status
+- [x] Local 2FA codes and hash identification
 - [ ] PDF report export
 - [ ] Custom wordlists with progress bars
 - [ ] Light theme and compact layout

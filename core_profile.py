@@ -12,7 +12,7 @@ from datetime import date, timedelta
 PROFILE_DIR = os.path.join(os.path.expanduser("~"), ".cyber_lab_pro")
 PROFILE_PATH = os.path.join(PROFILE_DIR, "profile.json")
 
-TOTAL_MODULES = 27
+TOTAL_MODULES = 29
 
 RANKS = [
     (0, "Rookie"),
@@ -39,6 +39,8 @@ ACHIEVEMENTS = {
     "legend": ("Legend", "Reach 4000 XP."),
     "researcher": ("Researcher", "Find a live subdomain."),
     "sentinel": ("Sentinel", "Complete the hardening checklist."),
+    "timekeeper": ("Time Keeper", "Generate a 2FA code."),
+    "fingerprinter": ("Fingerprinter", "Identify a hash format."),
 }
 
 MISSIONS = [
