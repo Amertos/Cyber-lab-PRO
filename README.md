@@ -306,7 +306,7 @@ Copy a module, return a dict or list, add a page method to `app.py`, and add one
 
 ## 🗺️ Roadmap
 
-- [x] Reliable startup and 27 tools
+- [x] Reliable startup and 29 tools
 - [x] XP, ranks, 16 achievements, daily mission
 - [x] One-click site audit with report export
 - [x] Privacy-preserving breach check
